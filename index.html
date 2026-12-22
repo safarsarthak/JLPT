@@ -117,11 +117,48 @@ ruby{ruby-position:over;ruby-align:center}rt{font-size:.42em;color:#b91f27;font-
 .genki-sentence ruby{ruby-position:over;ruby-align:center;white-space:nowrap}
 .genki-sentence rt{font-size:.48em;line-height:1;color:#b91f27;font-weight:900}
 .genki-sentence .char-meaning{font-size:12px}
+
+/* Trainer Log dashboard — added without replacing the original Pokédex theme. */
+
+.welcome-panel{background:linear-gradient(135deg,#e8f5e9,#c9e7d6);position:relative;overflow:hidden}
+.welcome-panel:after{content:"";position:absolute;right:18px;top:18px;width:54px;height:54px;background:url('assets/capture-orb.svg') center/contain no-repeat;opacity:.9}
+.welcome-panel p{max-width:760px;padding-right:45px}
+@media(max-width:700px){.welcome-panel:after{width:38px;height:38px;right:10px;top:10px}.welcome-panel p{padding-right:0}}
+
+.top-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#dashboardBtn,.top-actions #shuffleBtn{background:#172b33;color:#fff;border-color:#07171d;box-shadow:0 3px 0 #7f171c}
+.dashboard-screen{max-width:1120px;margin:12px auto 0;color:#e9f5e9}
+.dashboard-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:10px 0 18px}
+.dashboard-kicker{font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.8;color:#d9f4e9}
+.dashboard-title{font-family:'Press Start 2P',monospace;font-size:clamp(14px,2vw,21px);line-height:1.8;color:#fff;text-shadow:2px 3px #7f151a;margin:8px 0}
+.dashboard-subtitle{font-size:12px;color:#f8d9d5;line-height:1.6}
+.dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.dashboard-stat{padding:15px;background:linear-gradient(145deg,#1d2d33,#0e171b);border:3px solid #071216;border-radius:11px;box-shadow:inset 0 0 0 2px #4b6870,0 4px 0 #74171c;min-width:0}
+.dashboard-stat-label{font-family:'Press Start 2P',monospace;font-size:7px;line-height:1.8;color:#b7d7d6}
+.dashboard-stat-value{font-size:clamp(23px,3vw,34px);font-weight:900;color:#fff;margin-top:8px}
+.dashboard-stat-note{font-size:10px;color:#c2dbd5;margin-top:4px}
+.dashboard-panel{padding:17px;margin:14px 0;background:#e8f5e9;color:#17252b;border:4px solid #172b31;border-radius:12px;box-shadow:0 0 0 4px #6f151b,0 6px 0 #70171c}
+.dashboard-panel h2{font-family:'Press Start 2P',monospace;font-size:10px;line-height:2;color:#b91f27;margin:0 0 12px}
+.dashboard-panel p{font-size:12px;color:#50686b;line-height:1.6}
+.dashboard-progress-list{display:grid;gap:12px}
+.dashboard-progress-row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(100px,2fr) 55px;gap:12px;align-items:center;font-size:11px;font-weight:900}
+.dashboard-track{height:13px;border:2px solid #789b91;border-radius:4px;background:#c5d9d0;overflow:hidden}
+.dashboard-track span{display:block;height:100%;background:#d9272e}
+.dashboard-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;font-weight:900;margin:10px 0}
+.dashboard-dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.dashboard-empty{padding:18px;border:2px dashed #789b91;border-radius:8px;color:#50686b;font-size:12px;line-height:1.7}
+.dashboard-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.dashboard-actions .button{font-size:10px}
+.dashboard-footnote{font-size:10px;color:#f8e5e2;line-height:1.7;text-align:center;margin:16px auto}
+@media(max-width:850px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.top-actions{gap:5px}.top-actions .button{padding:8px;font-size:9px}.dashboard-heading{display:block}.dashboard-grid{gap:8px}.dashboard-stat{padding:11px}.dashboard-panel{padding:12px}.dashboard-progress-row{grid-template-columns:minmax(80px,1fr) minmax(60px,1.2fr) 42px;gap:7px;font-size:9px}.dashboard-title{font-size:12px}}
+
 </style>
 </head>
 <body><div class="app sidebar-collapsed" id="app"><aside class="sidebar"><div class="brand">POKÉDEX <span> & N1 REVISION</span></div><div class="subtitle">Catalogue your Japanese. Master every entry.</div><div class="menu-label">POKÉDEX INDEX</div><div id="sidebarSets"></div></aside>
-<main class="main"><header class="topbar"><div class="header-left"><button class="button icon-button" id="toggleSidebar" aria-label="Toggle sidebar">☰</button><div><div class="eyebrow">POKÉDEX · N5 VOCABULARY</div><h1 id="pageTitle">Verb Flashcards</h1><div class="description">Register entries. Reveal answers. Master your set.</div></div></div><button class="button" id="shuffleBtn">🔀 Shuffle</button></header>
+<main class="main"><header class="topbar"><div class="header-left"><button class="button icon-button" id="toggleSidebar" aria-label="Toggle sidebar">☰</button><div><div class="eyebrow">POKÉDEX · N5 VOCABULARY</div><h1 id="pageTitle">Verb Flashcards</h1><div class="description">Register entries. Reveal answers. Master your set.</div></div></div><div class="top-actions"><button class="button" id="dashboardBtn" type="button">▦ TRAINER LOG</button><button class="button" id="shuffleBtn">🔀 Shuffle</button></div></header>
 <section class="study-location" id="studyLocation"><strong>JLPT N5</strong> / Choose a category from the Pokédex Index menu.</section>
+<section class="dashboard-screen" id="dashboardScreen" hidden></section><div id="studyView">
 <section class="progress-area"><div class="progress-label"><span id="progressText"></span><span id="percentText"></span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></section>
 <div id="completionPanel" class="completion-panel" hidden><h2>ENTRY COMPLETE!</h2><p id="completionMessage">You have completed this Pokédex set.</p><p>お疲れ様でした！</p><div class="completion-actions"><button class="button primary" id="completionReviewBtn">↻ Review marked entries</button><button class="button" id="completionRestartBtn">⚡ Start a new adventure</button></div></div><section class="flashcard" aria-live="polite"><div id="statusTag" class="status-tag" hidden></div><div class="card-label" id="cardLabel">Masu form</div><div class="japanese" id="japanese"></div><div class="answer" id="answer" hidden><div class="reading" id="reading"></div><div class="adjective-kanji" id="adjectiveKanji" hidden></div><div class="meaning" id="meaning"></div><div class="group-label" id="groupLabel"></div><div class="section-label" id="formsLabel">Conjugations</div><div class="forms" id="forms"></div><div class="section-label" id="breakdownLabel" hidden>Kanji breakdown</div><div class="kanji-breakdown" id="kanjiBreakdown"></div></div></section>
 <div class="flip-row"><button class="button primary" id="flipBtn">◉ SEE ANSWER</button></div>
@@ -136,7 +173,7 @@ ruby{ruby-position:over;ruby-align:center}rt{font-size:.42em;color:#b91f27;font-
 <div class="device-status-card"><div class="device-status-heading">CURRENT ENTRY</div><div id="sideCurrentSet">Verbs 1–6</div><div id="sideCurrentWord">Japanese vocabulary</div></div>
 <div class="device-status-card"><div class="device-status-heading">STUDY MODE</div><div id="sideStudyMode">Learning · First round</div><div class="status-legend"><span>● Mastered</span><span>● Intermediate</span><span>● Needs revision</span></div></div>
 </aside>
-<p class="tip">POKÉDEX TIP: Reveal the answer, then choose how well you remembered the entry.</p></main></div>
+<p class="tip">POKÉDEX TIP: Reveal the answer, then choose how well you remembered the entry.</p></div></main></div>
 <script>
 const makeVerb=(masu,meaning,group,dictionary,nai,ta,nakatta,te)=>({masu,meaning,group,dictionary,nai,ta,nakatta,te});
 const sets={
@@ -544,6 +581,191 @@ const setInfo = {
 };
 const getSetData = key => key === "kanji-characters" ? kanjiCharacters : key === "adjectives-i" ? iAdjectives : key === "adjectives-na" ? naAdjectives : key === "n1-kanji" ? n1Kanji : key === "genki-1-6" ? genki16 : key === "genki-7-12" ? genki712 : key.startsWith("counter-") ? counters[key] : key === "kanji" ? sets.kanji : sets[key];
 const groupLabels = {"1-6":"Verbs", "7-12":"Verbs", kanji:"Kanji", "kanji-characters":"Kanji Characters", "n1-kanji":"N1 Kanji", "adjectives-i":"Adjectives", "adjectives-na":"Adjectives", "genki-1-6":"Genki Vocabulary", "genki-7-12":"Genki Vocabulary", ...Object.fromEntries(Object.keys(counterCategories).map(k=>[k,"Counters"]))};
+
+// ------------------------------------------------------------
+/* POKÉDEX SAVE DATA
+   Progress is stored locally in this browser. No account or server is used.
+   Each card is keyed by its stable set/card ID, so switching decks preserves progress.
+*/
+const POKEDEX_STORAGE_KEY = "pokedexJLPT_trainerSave_v1";
+function readPokedexSave() {
+  try {
+    const raw = localStorage.getItem(POKEDEX_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && parsed.version === 1 && parsed.sets && parsed.activity) return parsed;
+  } catch (error) {
+    console.warn("Pokédex save could not be read:", error);
+  }
+  return { version: 1, sets: {}, activity: {}, createdAt: new Date().toISOString() };
+}
+let pokedexSave = readPokedexSave();
+function writePokedexSave() {
+  try {
+    localStorage.setItem(POKEDEX_STORAGE_KEY, JSON.stringify(pokedexSave));
+    return true;
+  } catch (error) {
+    console.warn("Pokédex save could not be written:", error);
+    return false;
+  }
+}
+function getSavedSet(setKey) {
+  if (!pokedexSave.sets[setKey]) pokedexSave.sets[setKey] = { cards: {}, lastStudied: null };
+  return pokedexSave.sets[setKey];
+}
+function loadSetProgress(setKey) {
+  const saved = getSavedSet(setKey);
+  cardLevels.clear();
+  reviewIds = new Set();
+  Object.entries(saved.cards || {}).forEach(([id, record]) => {
+    if (!record || !["mastered", "intermediate", "needs"].includes(record.level)) return;
+    cardLevels.set(id, record.level);
+    if (record.level !== "mastered") reviewIds.add(id);
+  });
+}
+function localDateKey(date = new Date()) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`; }
+function saveCardProgress(setKey, cardId, level) {
+  const saved = getSavedSet(setKey);
+  saved.cards[cardId] = { level, updatedAt: new Date().toISOString() };
+  saved.lastStudied = new Date().toISOString();
+  const today = localDateKey();
+  if (!pokedexSave.activity[today]) pokedexSave.activity[today] = { reviews: 0, sets: {} };
+  pokedexSave.activity[today].reviews += 1;
+  pokedexSave.activity[today].sets[setKey] = true;
+  writePokedexSave();
+}
+function getAllCardCounts() {
+  const result = { total: 0, mastered: 0, intermediate: 0, needs: 0, studied: 0, decks: [] };
+  Object.entries(setInfo).forEach(([key, title]) => {
+    const data = getSetData(key) || [];
+    const records = getSavedSet(key).cards || {};
+    const counts = { total: data.length, mastered: 0, intermediate: 0, needs: 0, studied: 0 };
+    data.forEach(card => {
+      const level = records[card.id]?.level;
+      if (level && counts[level] !== undefined) { counts[level]++; counts.studied++; }
+    });
+    result.total += counts.total;
+    result.mastered += counts.mastered;
+    result.intermediate += counts.intermediate;
+    result.needs += counts.needs;
+    result.studied += counts.studied;
+    result.decks.push({ key, title, ...counts });
+  });
+  return result;
+}
+function getStudyStreak() {
+  const dates = Object.keys(pokedexSave.activity).filter(d => pokedexSave.activity[d]?.reviews > 0).sort().reverse();
+  if (!dates.length) return 0;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const yesterday = new Date(today); yesterday.setDate(yesterday.getDate()-1);
+  const latest = new Date(dates[0] + "T00:00:00");
+  if (latest.getTime() !== today.getTime() && latest.getTime() !== yesterday.getTime()) return 0;
+  let streak = 0, cursor = new Date(latest);
+  const set = new Set(dates);
+  while (set.has(localDateKey(cursor))) {
+    streak++;
+    cursor.setDate(cursor.getDate()-1);
+  }
+  return streak;
+}
+function renderDashboard() {
+  const root = $("dashboardScreen");
+  const stats = getAllCardCounts();
+  const pct = stats.total ? Math.round(stats.mastered / stats.total * 100) : 0;
+  const today = localDateKey();
+  const todayReviews = pokedexSave.activity[today]?.reviews || 0;
+  const completedDecks = stats.decks.filter(d => d.total && d.mastered === d.total).length;
+  root.innerHTML = `
+    <div class="dashboard-heading">
+      <div>
+        <div class="dashboard-kicker">TRAINER PROFILE · SAVE DATA</div>
+        <div class="dashboard-title">${stats.studied > 0 ? "WELCOME BACK, TRAINER!" : "WELCOME, TRAINER!"}</div>
+        <div class="dashboard-subtitle">${stats.studied > 0
+          ? "Your Pokédex has been waiting. Ready to continue your JLPT adventure?"
+          : "Your Japanese adventure starts here. Professor's advice: study a little every day, register each entry, and become a JLPT Master!"}</div>
+      </div>
+      <button class="button" id="backToStudyBtn" type="button">← OPEN POKÉDEX</button>
+    </div>
+    ${stats.studied === 0 ? `<div class="dashboard-panel welcome-panel">
+      <h2>YOUR JOURNEY BEGINS!</h2>
+      <p>Every Trainer starts somewhere. Explore your N5 vocabulary, learn your kanji, and work your way towards becoming a Japanese-language Pokémon Master.</p>
+      <div class="dashboard-actions"><button class="button primary" id="startAdventureBtn" type="button">⚡ START MY ADVENTURE</button></div>
+    </div>` : ""}
+    <div class="dashboard-grid">
+      <div class="dashboard-stat"><div class="dashboard-stat-label">CARDS STUDIED</div><div class="dashboard-stat-value">${stats.studied}</div><div class="dashboard-stat-note">Out of ${stats.total} entries</div></div>
+      <div class="dashboard-stat"><div class="dashboard-stat-label">MASTERED</div><div class="dashboard-stat-value">${stats.mastered}</div><div class="dashboard-stat-note">${pct}% of all entries</div></div>
+      <div class="dashboard-stat"><div class="dashboard-stat-label">STUDY STREAK</div><div class="dashboard-stat-value">${getStudyStreak()} <span style="font-size:13px">DAYS</span></div><div class="dashboard-stat-note">Consecutive active days</div></div>
+      <div class="dashboard-stat"><div class="dashboard-stat-label">TODAY'S REVIEWS</div><div class="dashboard-stat-value">${todayReviews}</div><div class="dashboard-stat-note">Cards classified today</div></div>
+    </div>
+    <div class="dashboard-panel">
+      <h2>POKÉDEX CLASSIFICATION</h2>
+      <div class="dashboard-legend"><span><i class="dashboard-dot" style="background:#20a65a"></i>Mastered: ${stats.mastered}</span><span><i class="dashboard-dot" style="background:#d9ad19"></i>Intermediate: ${stats.intermediate}</span><span><i class="dashboard-dot" style="background:#d9272e"></i>Needs revision: ${stats.needs}</span><span><i class="dashboard-dot" style="background:#c5d9d0"></i>Not classified: ${stats.total-stats.studied}</span></div>
+      <div class="dashboard-track" style="height:18px"><span style="width:${stats.total ? stats.studied/stats.total*100 : 0}%;background:linear-gradient(90deg,#20a65a 0 ${stats.total ? stats.mastered/stats.studied*100 : 0}%,#e0b72e ${stats.total ? stats.mastered/stats.studied*100 : 0}% ${stats.total ? (stats.mastered+stats.intermediate)/stats.studied*100 : 0}%,#d9272e ${stats.total ? (stats.mastered+stats.intermediate)/stats.studied*100 : 0}% 100%)"></span></div>
+      <p>${completedDecks} of ${stats.decks.length} decks fully mastered. Mastery is based on cards currently marked Mastered.</p>
+    </div>
+    <div class="dashboard-panel">
+      <h2>DECK RECORDS</h2>
+      <div class="dashboard-progress-list">
+        ${stats.decks.map(d => `<div class="dashboard-progress-row"><div>${escapeDashboardText(d.title)}</div><div class="dashboard-track"><span style="width:${d.total ? d.studied/d.total*100 : 0}%"></span></div><div>${d.studied}/${d.total}</div></div>`).join("")}
+      </div>
+      <p>Progress bars show how many cards have been classified at least once in each deck.</p>
+    </div>
+    <div class="dashboard-panel">
+      <h2>TRAINER DATA</h2>
+      <p>Your progress is saved in this browser on this device. It is not uploaded to GitHub or any server.</p>
+      <div class="dashboard-actions"><button class="button" id="exportSaveBtn" type="button">⬇ EXPORT BACKUP</button><button class="button" id="importSaveBtn" type="button">⬆ IMPORT BACKUP</button><button class="button" id="resetSaveBtn" type="button">RESET ALL PROGRESS</button><input id="importSaveFile" type="file" accept="application/json,.json" hidden></div>
+      <p id="saveMessage" aria-live="polite"></p>
+    </div>
+    <div class="dashboard-footnote">POKÉDEX SYSTEM · LOCAL SAVE DATA · TRAINER PROGRESS</div>`;
+  $("backToStudyBtn").addEventListener("click", showStudyScreen);
+  const startButton = $("startAdventureBtn");
+  if (startButton) startButton.addEventListener("click", showStudyScreen);
+  $("exportSaveBtn").addEventListener("click", exportPokedexSave);
+  $("importSaveBtn").addEventListener("click", () => $("importSaveFile").click());
+  $("importSaveFile").addEventListener("change", importPokedexSave);
+  $("resetSaveBtn").addEventListener("click", resetPokedexSave);
+}
+function escapeDashboardText(value) {
+  return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function exportPokedexSave() {
+  const blob = new Blob([JSON.stringify(pokedexSave, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = "pokedex-jlpt-progress-backup.json";
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  $("saveMessage").textContent = "Backup exported. Keep this file somewhere safe.";
+}
+function importPokedexSave(event) {
+  const file = event.target.files?.[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const imported = JSON.parse(reader.result);
+      if (imported?.version !== 1 || !imported.sets || !imported.activity) throw new Error("Invalid backup");
+      if (!confirm("Import this backup and replace the progress currently saved in this browser?")) return;
+      pokedexSave = imported; writePokedexSave(); loadSetProgress(currentSet); renderDashboard();
+      $("saveMessage").textContent = "Backup imported successfully.";
+    } catch (error) { $("saveMessage").textContent = "That file does not look like a valid Pokédex backup."; }
+    event.target.value = "";
+  };
+  reader.readAsText(file);
+}
+function resetPokedexSave() {
+  if (!confirm("Reset ALL Pokédex progress saved in this browser? This cannot be undone unless you exported a backup.")) return;
+  pokedexSave = {version:1,sets:{},activity:{},createdAt:new Date().toISOString()};
+  writePokedexSave(); loadSetProgress(currentSet); renderDashboard();
+  $("saveMessage").textContent = "All local progress has been reset.";
+}
+function showDashboardScreen() {
+  $("studyView").hidden = true; $("dashboardScreen").hidden = false;
+  $("dashboardBtn").textContent = "← BACK TO STUDY";
+  renderDashboard();
+}
+function showStudyScreen() {
+  $("dashboardScreen").hidden = true; $("studyView").hidden = false;
+  $("dashboardBtn").textContent = "▦ TRAINER LOG";
+  render();
+}
+
 let currentSet = "1-6";
 let expandedN5 = false;
 let expandedN1 = false;
@@ -562,6 +784,7 @@ let reviewMode = false;
 let completedOriginalDeck = false;
 
 const $ = id => document.getElementById(id);
+loadSetProgress(currentSet);
 const currentVerb = () => deck[currentIndex];
 
 function switchSet(key) {
@@ -570,8 +793,7 @@ function switchSet(key) {
   deck = [...originalDeck];
   currentIndex = 0;
   isFlipped = false;
-  reviewIds = new Set();
-  cardLevels.clear();
+  loadSetProgress(key);
   reviewQueue = [];
   reviewIndex = 0;
   reviewMode = false;
@@ -947,6 +1169,7 @@ function chooseLevel(level) {
   const v = reviewMode ? reviewQueue[reviewIndex] : currentVerb();
   if (!v) return;
   cardLevels.set(v.id, level);
+  saveCardProgress(currentSet, v.id, level);
   if (level === "mastered") reviewIds.delete(v.id);
   else reviewIds.add(v.id);
   playTone(level === "needs" ? "needs" : "select");
@@ -994,8 +1217,7 @@ function restartAdventure() {
   deck = [...originalDeck];
   currentIndex = 0;
   isFlipped = false;
-  reviewIds = new Set();
-  cardLevels.clear();
+  loadSetProgress(currentSet);
   reviewQueue = [];
   reviewIndex = 0;
   reviewMode = false;
@@ -1025,5 +1247,7 @@ $("shuffleBtn").addEventListener("click", () => {
   render();
 });
 $("restartBtn").addEventListener("click", restartAdventure);
-render();
+$("dashboardBtn").addEventListener("click", () => $("dashboardScreen").hidden ? showDashboardScreen() : showStudyScreen());
+// Trainer Log is the default landing page; the original study screen remains one click away.
+showDashboardScreen();
 </script></body></html>
