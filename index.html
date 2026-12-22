@@ -167,8 +167,8 @@ ruby{ruby-position:over;ruby-align:center}rt{font-size:.42em;color:#b91f27;font-
 @media(max-width:700px){.top-actions{gap:5px}.top-actions .button{padding:8px;font-size:9px}.dashboard-heading{display:block}.dashboard-grid{gap:8px}.dashboard-stat{padding:11px}.dashboard-panel{padding:12px}.dashboard-progress-row{grid-template-columns:minmax(80px,1fr) minmax(60px,1.2fr) 42px;gap:7px;font-size:9px}.dashboard-title{font-size:12px}}
 
 
-/* Desktop Pokédex index docks on the right; mobile keeps the original left drawer. */
-@media(min-width:701px){.app{padding-left:310px!important;padding-right:22px!important}.sidebar{left:20px!important;right:auto!important;top:20px!important;bottom:20px!important}.app.sidebar-collapsed .sidebar{transform:translateX(-120%)!important}.nav-index-toggle{display:none!important}}
+/* Desktop Pokédex menu stays on the left; Index remains a collapsible menu item. */
+@media(min-width:701px){.app{padding-left:300px!important;padding-right:22px!important}.sidebar{left:20px!important;right:auto!important;top:20px!important;bottom:20px!important}.app.sidebar-collapsed .sidebar{transform:translateX(-120%)!important}.nav-index-toggle{display:flex!important}}
 @media(max-width:700px){
   .app{padding:10px!important}
   .sidebar{left:10px!important;right:auto!important}
@@ -848,7 +848,7 @@ function showStudyScreen() {
 let currentSet = "1-6";
 let expandedN5 = false;
 let expandedN1 = false;
-let expandedIndex = window.matchMedia("(min-width: 701px)").matches;
+let expandedIndex = false;
 let expandedGroup = null;
 let originalDeck = [...getSetData(currentSet)];
 let deck = [...originalDeck];
@@ -952,14 +952,14 @@ function renderSidebar() {
   root.appendChild(menu);
   }
 
-  const n1Major = makeNavButton("N1 All ", "JLPT N1 collection", expandedN1 ? "⌄" : "›", "nav-major", currentSet === "n1-kanji", expandedN1, () => {
+  const n1Major = makeNavButton("JLPT N1 All ", "Advanced Kanji", expandedN1 ? "⌄" : "›", "nav-major", currentSet === "n1-kanji", expandedN1, () => {
     expandedN1 = !expandedN1;
     renderSidebar();
   });
   root.appendChild(n1Major);
   if (expandedN1) {
     const n1Menu = document.createElement("div"); n1Menu.className = "nav-sublist";
-    n1Menu.appendChild(makeNavButton("N1 Kanji ", "Starter collection · readings and meanings", String(n1Kanji.length), "nav-subitem", currentSet === "n1-kanji", null, () => switchSet("n1-kanji")));
+    n1Menu.appendChild(makeNavButton("Kanji with Characters ", "N1 Kanji · readings and meanings", String(n1Kanji.length), "nav-subitem", currentSet === "n1-kanji", null, () => switchSet("n1-kanji")));
     root.appendChild(n1Menu);
   }
 
