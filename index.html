@@ -7,6 +7,19 @@
 :root{--bg:#f5f6fa;--white:#fff;--text:#202337;--muted:#777b91;--border:#e5e7ef;--accent:#6258e8;--light:#eeecff;--sidebar:#17182a}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}button{font:inherit;cursor:pointer}.app{min-height:100vh}.sidebar{width:280px;position:fixed;inset:0 auto 0 0;z-index:10;padding:24px 16px;background:var(--sidebar);color:#f4f4ff;overflow-y:auto;transition:transform .25s}.brand{font-size:23px;font-weight:800}.brand span{display:block;color:#aaa5ff}.subtitle{font-size:12px;color:#aaaac2;line-height:1.6;margin-top:8px}.menu-label{font-size:10px;letter-spacing:1.5px;color:#9999b4;font-weight:800;margin:26px 0 10px;text-transform:uppercase}.category-toggle{display:flex;justify-content:space-between;width:100%;padding:12px;margin-bottom:6px;border:1px solid #373751;border-radius:9px;background:#292944;color:#fff;font-weight:750;text-align:left}.category-toggle.active{background:#39365f;border-color:#6258e8}.verb-list{display:flex;flex-direction:column;gap:4px;margin:0 0 12px 8px}.verb-item{display:flex;flex-direction:column;gap:3px;width:100%;padding:9px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:#eeeefe;text-align:left}.verb-item:hover{background:#292944}.verb-item.active{background:#39365f;border-color:#6258e8}.verb-jp{font-weight:750;font-size:15px}.verb-en{font-size:11px;color:#b4b4ca;line-height:1.4}.main{min-height:100vh;margin-left:280px;padding:30px clamp(16px,4vw,54px);transition:margin-left .25s}.app.sidebar-collapsed .sidebar{transform:translateX(-100%)}.app.sidebar-collapsed .main{margin-left:0}.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:24px}.header-left{display:flex;align-items:flex-start;gap:12px}.button{padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);font-size:12px;font-weight:750}.button:hover:not(:disabled){border-color:var(--accent)}.button.primary{background:var(--accent);border-color:var(--accent);color:white}.button:disabled{opacity:.35;cursor:not-allowed}.icon-button{width:40px;height:40px;padding:0;font-size:18px;flex-shrink:0}.eyebrow{font-size:10px;color:var(--accent);font-weight:800;letter-spacing:1.5px;text-transform:uppercase}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1px;margin:7px 0}.description{font-size:13px;color:var(--muted);line-height:1.6}.set-picker{max-width:850px;margin:0 auto 22px;padding:18px;border:1px solid var(--border);border-radius:14px;background:#fff}.set-picker label{display:block;margin-bottom:10px;font-size:12px;font-weight:800}.set-options{display:flex;gap:10px;flex-wrap:wrap}.set-option{flex:1;min-width:145px;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);text-align:left}.set-option strong,.set-option span{display:block}.set-option strong{font-size:13px}.set-option span{font-size:11px;color:var(--muted);margin-top:4px}.set-option.active{background:var(--light);border-color:var(--accent)}.progress-area{max-width:850px;margin:0 auto 18px}.progress-label{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:11px;font-weight:700;color:var(--muted)}.progress-track{height:6px;border-radius:20px;background:#e4e5ef;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--accent);transition:width .2s}.flashcard{max-width:850px;min-height:350px;margin:auto;padding:32px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:22px;background:#fff;box-shadow:0 8px 30px #25254408;text-align:center}.card-label{margin-bottom:24px;font-size:10px;letter-spacing:1.6px;font-weight:800;color:var(--muted);text-transform:uppercase}.japanese{font-size:clamp(44px,8vw,76px);font-weight:800;line-height:1.35;overflow-wrap:anywhere}.answer{width:100%;margin-top:22px}.reading{font-size:clamp(20px,4vw,28px);font-weight:800;color:var(--accent);margin-bottom:8px}.meaning{font-size:20px;font-weight:800}.group-label{display:inline-block;margin-top:9px;padding:6px 11px;border-radius:25px;background:var(--light);color:var(--accent);font-size:11px;font-weight:800}.forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:22px;text-align:left}.form-box{min-width:0;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fcfcff}.form-name{margin-bottom:7px;color:var(--muted);font-size:10px;font-weight:700}.form-value{font-size:clamp(16px,2vw,20px);font-weight:800;overflow-wrap:anywhere}.flip-row{text-align:center;margin-top:20px}.flip-row .button{min-width:170px}.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;max-width:850px;margin:18px auto}.controls .button{min-width:90px}.tip{max-width:700px;margin:20px auto;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}.kanji-breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:20px;text-align:left}.char-box{border:1px solid var(--border);border-radius:12px;padding:13px;background:#fcfcff}.char-symbol{font-size:32px;font-weight:800;text-align:center}.char-reading{font-size:14px;color:var(--accent);font-weight:800;text-align:center;margin:3px 0 7px}.char-meaning{font-size:12px;line-height:1.5;text-align:center}.section-label{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-top:20px}
 @media(max-width:700px){.sidebar{width:min(300px,86vw);box-shadow:12px 0 35px #0002}.app.sidebar-collapsed .sidebar{transform:translateX(-100%)}.app:not(.sidebar-collapsed) .sidebar{transform:translateX(0)}.main{margin-left:0;padding:18px 13px 26px}.topbar{gap:8px;margin-bottom:22px}.header-left{gap:8px}h1{font-size:24px}.description{font-size:12px}.topbar>.button{padding:10px;white-space:nowrap}.flashcard{min-height:310px;padding:24px 14px}.forms{gap:7px}.form-box{padding:10px}.controls .button{flex:1 1 40%}}
+
+
+/* Trainer Log review shortcuts */
+.level-access-list{margin-top:14px;display:grid;gap:6px;max-height:360px;overflow:auto}
+.level-access-list h3{font-size:11px;letter-spacing:.7px;margin:4px 0 8px;color:var(--muted)}
+.level-access-item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,.55);color:var(--text);text-align:left}
+.level-access-item strong{display:block;font-size:12px}
+.level-access-item small{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.level-access-item>span:last-child{font-size:10px;font-weight:800;white-space:nowrap}
+
+@media(max-width:700px){
+  .level-access-item{align-items:flex-start}
+}
 </style>
 
 
@@ -153,9 +166,25 @@ ruby{ruby-position:over;ruby-align:center}rt{font-size:.42em;color:#b91f27;font-
 @media(max-width:850px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.top-actions{gap:5px}.top-actions .button{padding:8px;font-size:9px}.dashboard-heading{display:block}.dashboard-grid{gap:8px}.dashboard-stat{padding:11px}.dashboard-panel{padding:12px}.dashboard-progress-row{grid-template-columns:minmax(80px,1fr) minmax(60px,1.2fr) 42px;gap:7px;font-size:9px}.dashboard-title{font-size:12px}}
 
+
+/* Desktop Pokédex index docks on the right; mobile keeps the original left drawer. */
+@media(min-width:701px){.app{padding-left:310px!important;padding-right:22px!important}.sidebar{left:20px!important;right:auto!important;top:20px!important;bottom:20px!important}.app.sidebar-collapsed .sidebar{transform:translateX(-120%)!important}.nav-index-toggle{display:none!important}}
+@media(max-width:700px){
+  .app{padding:10px!important}
+  .sidebar{left:10px!important;right:auto!important}
+  .app.sidebar-collapsed .sidebar{transform:translateX(-110%)!important}
+  .app:not(.sidebar-collapsed) .sidebar{transform:translateX(0)!important}
+  .nav-index-toggle{display:flex!important}
+}
+.level-access-list{margin-top:14px;display:grid;gap:6px;max-height:360px;overflow:auto}
+.level-access-list h3{font-size:11px;letter-spacing:.7px;margin:4px 0 8px;color:#50686b}
+.level-access-item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 12px;border:1px solid #a8c9bc;border-radius:8px;background:#f3faf3;color:#17252b;text-align:left}
+.level-access-item strong{display:block;font-size:12px}
+.level-access-item small{display:block;margin-top:3px;color:#50686b;font-size:10px}
+.level-access-item>span:last-child{font-size:10px;font-weight:900;white-space:nowrap}
 </style>
 </head>
-<body><div class="app sidebar-collapsed" id="app"><aside class="sidebar"><div class="brand">POKÉDEX <span> & N1 REVISION</span></div><div class="subtitle">Catalogue your Japanese. Master every entry.</div><div class="menu-label">POKÉDEX INDEX</div><div id="sidebarSets"></div></aside>
+<body><div class="app" id="app"><aside class="sidebar"><div class="brand">POKÉDEX <span> & N1 REVISION</span></div><div class="subtitle">Catalogue your Japanese. Master every entry.</div><div class="menu-label">POKÉDEX INDEX</div><div id="sidebarSets"></div></aside>
 <main class="main"><header class="topbar"><div class="header-left"><button class="button icon-button" id="toggleSidebar" aria-label="Toggle sidebar">☰</button><div><div class="eyebrow">POKÉDEX · N5 VOCABULARY</div><h1 id="pageTitle">Verb Flashcards</h1><div class="description">Register entries. Reveal answers. Master your set.</div></div></div><div class="top-actions"><button class="button" id="dashboardBtn" type="button">▦ TRAINER LOG</button><button class="button" id="shuffleBtn">🔀 Shuffle</button></div></header>
 <section class="study-location" id="studyLocation"><strong>JLPT N5</strong> / Choose a category from the Pokédex Index menu.</section>
 <section class="dashboard-screen" id="dashboardScreen" hidden></section><div id="studyView">
@@ -628,9 +657,17 @@ function saveCardProgress(setKey, cardId, level) {
   saved.cards[cardId] = { level, updatedAt: new Date().toISOString() };
   saved.lastStudied = new Date().toISOString();
   const today = localDateKey();
-  if (!pokedexSave.activity[today]) pokedexSave.activity[today] = { reviews: 0, sets: {} };
-  pokedexSave.activity[today].reviews += 1;
-  pokedexSave.activity[today].sets[setKey] = true;
+  if (!pokedexSave.activity[today]) pokedexSave.activity[today] = { reviews: 0, sets: {}, cardKeys: {} };
+  const dailyActivity = pokedexSave.activity[today];
+  // Count a card only once per calendar day, even if the Trainer goes back
+  // and changes its classification several times.
+  if (!dailyActivity.cardKeys) dailyActivity.cardKeys = {};
+  const dailyCardKey = `${setKey}::${cardId}`;
+  if (!dailyActivity.cardKeys[dailyCardKey]) {
+    dailyActivity.cardKeys[dailyCardKey] = true;
+    dailyActivity.reviews = (Number(dailyActivity.reviews) || 0) + 1;
+  }
+  dailyActivity.sets[setKey] = true;
   writePokedexSave();
 }
 function getAllCardCounts() {
@@ -702,6 +739,15 @@ function renderDashboard() {
       <div class="dashboard-track" style="height:18px"><span style="width:${stats.total ? stats.studied/stats.total*100 : 0}%;background:linear-gradient(90deg,#20a65a 0 ${stats.total ? stats.mastered/stats.studied*100 : 0}%,#e0b72e ${stats.total ? stats.mastered/stats.studied*100 : 0}% ${stats.total ? (stats.mastered+stats.intermediate)/stats.studied*100 : 0}%,#d9272e ${stats.total ? (stats.mastered+stats.intermediate)/stats.studied*100 : 0}% 100%)"></span></div>
       <p>${completedDecks} of ${stats.decks.length} decks fully mastered. Mastery is based on cards currently marked Mastered.</p>
     </div>
+    <div class="dashboard-panel" id="levelAccessPanel">
+      <h2>REVIEW YOUR POKÉDEX</h2>
+      <p>Open every card you marked Intermediate or Needs Revision, across all categories.</p>
+      <div class="dashboard-actions">
+        <button class="button" id="openIntermediateBtn" type="button">◉ INTERMEDIATE (${stats.intermediate})</button>
+        <button class="button" id="openNeedsBtn" type="button">✕ NEEDS REVISION (${stats.needs})</button>
+      </div>
+      <div id="levelAccessList" class="level-access-list"></div>
+    </div>
     <div class="dashboard-panel">
       <h2>DECK RECORDS</h2>
       <div class="dashboard-progress-list">
@@ -723,6 +769,39 @@ function renderDashboard() {
   $("importSaveBtn").addEventListener("click", () => $("importSaveFile").click());
   $("importSaveFile").addEventListener("change", importPokedexSave);
   $("resetSaveBtn").addEventListener("click", resetPokedexSave);
+  const renderLevelAccess = level => {
+    const matches = [];
+    Object.entries(setInfo).forEach(([key, title]) => {
+      const records = getSavedSet(key).cards || {};
+      (getSetData(key) || []).forEach((card, index) => {
+        if (records[card.id]?.level !== level) return;
+        const label = (key === "kanji" || key === "n1-kanji" || key === "kanji-characters" || key.startsWith("adjectives-")) ? card.word
+          : (key.startsWith("genki-")) ? card.reading
+          : key.startsWith("counter-") ? (card.prompt || card.reading)
+          : card.masu;
+        matches.push({key, index, title, label: label || card.word || card.reading || card.masu || "Japanese entry", meaning: card.meaning || ""});
+      });
+    });
+    const list = $("levelAccessList");
+    list.innerHTML = matches.length
+      ? `<h3>${level === "intermediate" ? "INTERMEDIATE" : "NEEDS REVISION"} · ${matches.length} CARDS</h3>` +
+        matches.map((item, i) => `<button type="button" class="level-access-item" data-level-index="${i}"><span><strong>${escapeDashboardText(item.label)}</strong><small>${escapeDashboardText(item.title)}${item.meaning ? " · " + escapeDashboardText(item.meaning) : ""}</small></span><span>OPEN ↗</span></button>`).join("")
+      : `<p>No cards in this group yet. Classify cards while studying to build this list.</p>`;
+    list.querySelectorAll("[data-level-index]").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = matches[Number(button.dataset.levelIndex)];
+        switchSet(item.key);
+        currentIndex = item.index;
+        isFlipped = false;
+        completedOriginalDeck = false;
+        reviewMode = false;
+        render();
+        showStudyScreen();
+      });
+    });
+  };
+  $("openIntermediateBtn").addEventListener("click", () => renderLevelAccess("intermediate"));
+  $("openNeedsBtn").addEventListener("click", () => renderLevelAccess("needs"));
 }
 function escapeDashboardText(value) {
   return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -769,7 +848,7 @@ function showStudyScreen() {
 let currentSet = "1-6";
 let expandedN5 = false;
 let expandedN1 = false;
-let expandedIndex = false;
+let expandedIndex = window.matchMedia("(min-width: 701px)").matches;
 let expandedGroup = null;
 let originalDeck = [...getSetData(currentSet)];
 let deck = [...originalDeck];
@@ -784,6 +863,7 @@ let reviewMode = false;
 let completedOriginalDeck = false;
 
 const $ = id => document.getElementById(id);
+if (window.matchMedia("(max-width: 700px)").matches) $("app").classList.add("sidebar-collapsed");
 loadSetProgress(currentSet);
 const currentVerb = () => deck[currentIndex];
 
@@ -872,19 +952,19 @@ function renderSidebar() {
   root.appendChild(menu);
   }
 
-  const n1Major = makeNavButton("JLPT N1 ", "Advanced Kanji", expandedN1 ? "⌄" : "›", "nav-major", currentSet === "n1-kanji", expandedN1, () => {
+  const n1Major = makeNavButton("N1 All ", "JLPT N1 collection", expandedN1 ? "⌄" : "›", "nav-major", currentSet === "n1-kanji", expandedN1, () => {
     expandedN1 = !expandedN1;
     renderSidebar();
   });
   root.appendChild(n1Major);
   if (expandedN1) {
     const n1Menu = document.createElement("div"); n1Menu.className = "nav-sublist";
-    n1Menu.appendChild(makeNavButton("N1 Kanji ", "Readings and meanings", String(n1Kanji.length), "nav-subitem", currentSet === "n1-kanji", null, () => switchSet("n1-kanji")));
+    n1Menu.appendChild(makeNavButton("N1 Kanji ", "Starter collection · readings and meanings", String(n1Kanji.length), "nav-subitem", currentSet === "n1-kanji", null, () => switchSet("n1-kanji")));
     root.appendChild(n1Menu);
   }
 
   // The Index is always the final collapsible item and offers direct card navigation.
-  const indexButton = makeNavButton("Index ", "Quick card access", expandedIndex ? "⌄" : "›", "nav-category", false, expandedIndex, () => { expandedIndex = !expandedIndex; renderSidebar(); });
+  const indexButton = makeNavButton("Index ", "Quick card access", expandedIndex ? "⌄" : "›", "nav-category nav-index-toggle", false, expandedIndex, () => { expandedIndex = !expandedIndex; renderSidebar(); });
   root.appendChild(indexButton);
   if (expandedIndex) {
     const indexList = document.createElement("div"); indexList.className = "nav-sublist";
